@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Isabella Sofía · Mis XV años · 16 de octubre de 2027">
 <meta property="og:description" content="Te invito a celebrar mis XV años en Antigua Guatemala. Toca para abrir tu invitación.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://modelobridgerton.thetwodesign.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d2cbbd">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="icon" type="image/webp" href="https://modelobridgerton.thetwodesign.com/img/ic-zapatilla.webp">
+<link rel="shortcut icon" type="image/webp" href="https://modelobridgerton.thetwodesign.com/img/ic-zapatilla.webp">
 <link rel="apple-touch-icon" href="img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&family=Cinzel:wght@500&display=swap" rel="stylesheet">
@@ -655,7 +655,7 @@ document.querySelectorAll('.pp').forEach(el=>dkRO.observe(el));
 const watchWish=()=>document.querySelectorAll('.wish').forEach(el=>dkRO.observe(el));
 
 /* Música: minueto de clavecín y cuerdas generado en el navegador (sin archivo de audio) */
-const Music=(()=>{let ctx,g,timer,on=false,i=0,nt=0;const stp=60/120;
+ const GeneratedMusic=(()=>{let ctx,g,timer,on=false,i=0,nt=0;const stp=60/120;
  const MEL=[74,78,81, 79,0,76, 78,76,74, 76,0,0, 73,76,79, 78,0,74, 76,74,73, 74,0,0, 81,0,79, 78,79,81, 83,81,79, 78,0,0, 79,78,76, 74,76,78, 76,73,69, 74,0,0];
  const D=[50,[62,66,69]],G=[43,[59,62,67]],A=[45,[61,64,69]],Em=[40,[59,64,67]],Bm=[47,[59,62,66]];
  const CH=[D,Em,D,A,A,D,A,D,D,D,G,D,Em,Bm,A,D];
@@ -668,7 +668,9 @@ const Music=(()=>{let ctx,g,timer,on=false,i=0,nt=0;const stp=60/120;
   nt+=stp;i++}}
  return{play(){try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();g=ctx.createGain();g.gain.value=.75;const cv=ctx.createConvolver(),len=ctx.sampleRate*1.8,buf=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let n=0;n<len;n++)d[n]=(Math.random()*2-1)*Math.pow(1-n/len,3)}cv.buffer=buf;const wet=ctx.createGain();wet.gain.value=.28;g.connect(ctx.destination);g.connect(cv);cv.connect(wet);wet.connect(ctx.destination)}ctx.resume();nt=ctx.currentTime+.1;clearInterval(timer);timer=setInterval(tick,100);on=true}catch(e){on=false}return on},
   stop(){clearInterval(timer);if(ctx)ctx.suspend();on=false},get on(){return on}}})();
-const mb=$('#music');
+ const Music=(()=>{const audio=new Audio('cancion.mp3');audio.loop=true;audio.preload='auto';let on=false;
+  return{play(){const p=audio.play();if(p&&p.catch)p.catch(()=>{});on=true;return on},stop(){audio.pause();on=false},get on(){return on}}})();
+ const mb=$('#music');
 mb.addEventListener('click',()=>{Music.on?Music.stop():Music.play();mb.classList.toggle('on',Music.on)});
 
 /* Modo grabación: ?video=1 (en tu hosting) o #video (en la vista previa) */
